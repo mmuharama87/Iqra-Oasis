@@ -1,0 +1,36 @@
+{
+ "name": "Iqra Island",
+ "short_name": "Iqra Island",
+ "description": "Children learn to read Arabic and the Qur'an through short lessons, stories and games. No ads, no tracking.",
+ "lang": "en",
+ "dir": "ltr",
+ "start_url": "play",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#bdeefa",
+ "theme_color": "#14b8c4",
+ "categories": [
+  "education",
+  "kids"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./"
+}
