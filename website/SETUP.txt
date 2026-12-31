@@ -13,3 +13,8 @@ Once they are added, only people you invite can open the app.
 4. Go to /sign-in.html on your site and sign in. You land on the Invitations page.
 
 Changing ADMIN_PASSWORD or the Supabase key later signs everyone out once. Their passwords still work.
+
+UPDATING THE SITE
+
+Vercel is linked to github.com/mmuharama87/Iqra-Oasis. Merging a change into the main branch publishes it.
+Vercel serves the website folder. Edit website-src, run python3 build.py there, then commit both folders.
