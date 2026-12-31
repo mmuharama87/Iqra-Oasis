@@ -3,7 +3,7 @@
 - `../website/` is what Vercel serves. In Vercel, set **Root Directory** to `website`.
 - This folder is the source. Change it here, then run `python3 build.py` to rebuild `../website/`.
 - Tests: `node --test test/access.test.mjs`
-- Switching on invitations: see `../website/SETUP.txt`. Keys and passwords go in Vercel's settings, never in this repository.
+- Switching on parent accounts: see `../website/SETUP.txt`. Keys and passwords go in Vercel's settings, never in this repository.
 
 | Path | What it is |
 |---|---|

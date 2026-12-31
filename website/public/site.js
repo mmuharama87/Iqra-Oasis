@@ -17,7 +17,7 @@ q.addEventListener("input",function(){var t=plain(q.value.trim());hits.textConte
 $(".find").addEventListener("submit",function(e){e.preventDefault();var a=$("a",hits);if(a&&!hits.hidden)a.click()});
 // signed in?
 window.IQ=fetch("api/auth",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return{invitations:"unknown",signedIn:false}});
-IQ.then(function(m){$$(".signin").forEach(function(a){if(m.invitations==="open")a.hidden=true;if(m.signedIn)a.textContent="My account"})});
+IQ.then(function(m){$$(".signin").forEach(function(a){if(m.invitations==="open")a.hidden=true;if(m.signedIn)a.textContent="My account"});if(m.signUp&&!m.signedIn)$$('a.btn[href="'+PLAY+'"]').forEach(function(a){a.href="sign-up.html"})});
 // slides
 var sl=$$(".slide"),dots=$$(".dots button"),i=0,t;function show(n){i=(n+sl.length)%sl.length;sl.forEach(function(s,k){s.hidden=k!==i});dots.forEach(function(d,k){d.setAttribute("aria-current",k===i)})}
 if(sl.length){var stop=function(){clearInterval(t)},hero=$(".hero");dots.forEach(function(d,k){d.onclick=function(){show(k);stop()}});if(!matchMedia("(prefers-reduced-motion:reduce)").matches)t=setInterval(function(){show(i+1)},8000);hero.addEventListener("focusin",stop);hero.addEventListener("pointerenter",stop)}

@@ -9,7 +9,7 @@ globalThis.fetch = async (u, o = {}) => {
   const url = new URL(u), t = url.pathname.split("/").pop(), rows = mem[t], m = o.method || "GET";
   const keep = r => [...url.searchParams].every(([k, v]) => { if (["select", "order", "limit"].includes(k)) return true; const [op, ...x] = v.split("."), y = x.join("."); return op === "eq" ? String(r[k]) === y : op === "gt" ? r[k] > y : op === "lt" ? r[k] < y : false; });
   if (m === "GET") return Response.json(rows.filter(keep).slice(0, +url.searchParams.get("limit") || 1e9));
-  if (m === "POST") { const b = JSON.parse(o.body); rows.push(t === "iqra_fails" ? { id: ++id, at: new Date().toISOString(), ...b } : { paused: false, v: 1, invited_at: new Date().toISOString(), last_sign_in: null, ...b }); return new Response(null, { status: 201 }); }
+  if (m === "POST") { const b = JSON.parse(o.body); if (t === "iqra_families" && rows.some(r => r.email === b.email)) return new Response("duplicate", { status: 409 }); rows.push(t === "iqra_fails" ? { id: ++id, at: new Date().toISOString(), ...b } : { paused: false, v: 1, invited_at: new Date().toISOString(), last_sign_in: null, ...b }); return new Response(null, { status: 201 }); }
   if (m === "PATCH") { rows.filter(keep).forEach(r => Object.assign(r, JSON.parse(o.body))); return new Response(null, { status: 204 }); }
   mem[t] = rows.filter(r => !keep(r)); return new Response(null, { status: 204 });
 };

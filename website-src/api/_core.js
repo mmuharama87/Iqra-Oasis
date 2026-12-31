@@ -63,6 +63,20 @@ export async function who(req) {
   return f && !f.paused && f.v === o.v ? { email: f.email, name: f.name || "", admin: false } : null;
 }
 
+export const signUpOpen = () => mode() === "on" && env("SIGN_UP").toLowerCase() !== "off";
+/* a parent makes their own account: at most 5 an hour from one internet address */
+export async function signUp(email, name, pw, ip) {
+  const since = encodeURIComponent(new Date(Date.now() - 3600e3).toISOString());
+  if (ip && (await db(`iqra_fails?email=${eq("(sign-up)")}&ip=${eq(ip)}&at=gt.${since}&select=id&limit=5`)).length >= 5) return { status: 429, error: "Too many new accounts from here. Try again in an hour." };
+  const taken = { status: 409, error: "This email already has an account. Sign in instead." };
+  if (isAdmin(email) || (await family(email))) return taken;
+  await db("iqra_fails", { method: "POST", body: { email: "(sign-up)", ip: ip || null } });
+  const now = new Date().toISOString();
+  try { await db("iqra_families", { method: "POST", body: { email, name, pass: await hash(pw), source: "signed up", last_sign_in: now } }); }
+  catch (e) { if (/: 409 /.test(String(e.message))) return taken; throw e; }
+  return { status: 200, cookie: cookieFor(email, 1) };
+}
+
 export async function signIn(email, pw, ip) {
   const since = encodeURIComponent(new Date(Date.now() - 15 * 60e3).toISOString());
   const [a, b] = await Promise.all([
@@ -73,7 +87,7 @@ export async function signIn(email, pw, ip) {
   if (isAdmin(email)) { if (same(pw, env("ADMIN_PASSWORD"))) v = adminV(); }
   else { const f = await family(email); if ((await check(pw, f && f.pass)) && f) { v = f.v; paused = f.paused; } }
   if (v === null) { await db("iqra_fails", { method: "POST", body: { email, ip: ip || null } }); return { status: 401, error: "That email or password is wrong." }; }
-  if (paused) return { status: 403, error: "This invitation is paused. Ask the person who invited you." };
+  if (paused) return { status: 403, error: "This account is paused. Contact Iqra Island." };
   if (!isAdmin(email)) await patch(email, { last_sign_in: new Date().toISOString() });
   // tidy: failed tries are kept for a day at most
   db(`iqra_fails?at=lt.${encodeURIComponent(new Date(Date.now() - 864e5).toISOString())}`, { method: "DELETE" }).catch(() => {});
