@@ -1,10 +1,11 @@
--- Iqra Island invitations. Run once in Supabase: SQL Editor > New query > paste > Run.
+-- Iqra Island parent accounts and invitations. Run once in Supabase: SQL Editor > New query > paste > Run.
 -- Only the website's server can read these tables; browsers get nothing. No children's data is stored.
 create table if not exists iqra_families (
   email text primary key check (email = lower(email)),
   name text,
   pass text not null,
   paused boolean not null default false,
+  source text not null default 'invited' check (source in ('invited','signed up')),
   v int not null default 1,
   invited_at timestamptz not null default now(),
   last_sign_in timestamptz
