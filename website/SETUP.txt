@@ -1,0 +1,15 @@
+IQRA ISLAND: SWITCH ON INVITATIONS
+
+Until these settings are added, the app stays open to everyone and "Sign in" is hidden.
+Once they are added, only people you invite can open the app.
+
+1. Supabase (supabase.com): make a new project. Open SQL Editor, paste everything in supabase/schema.sql, press Run.
+2. Vercel: open the iqra-island project, Settings, Environment Variables. Add for Production:
+     SUPABASE_URL                the project URL from Supabase
+     SUPABASE_SERVICE_ROLE_KEY   the secret (service role) key from Supabase. Never share it.
+     ADMIN_EMAIL                 your own email
+     ADMIN_PASSWORD              a password you choose, at least 12 characters
+3. Vercel: Deployments, open the menu on the newest one, Redeploy.
+4. Go to /sign-in.html on your site and sign in. You land on the Invitations page.
+
+Changing ADMIN_PASSWORD or the Supabase key later signs everyone out once. Their passwords still work.
